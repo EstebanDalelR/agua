@@ -1,0 +1,38 @@
+<div class="max-w-lg">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold"><%= @client.name %></h1>
+    <div class="space-x-2">
+      <%= link_to "Editar", edit_client_path(@client), class: "px-3 py-1.5 bg-gray-200 rounded-lg hover:bg-gray-300 text-sm" %>
+      <%= button_to "Eliminar", @client, method: :delete, data: { turbo_confirm: "¿Estás seguro?" }, class: "px-3 py-1.5 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm" %>
+    </div>
+  </div>
+
+  <dl class="divide-y divide-gray-200">
+    <div class="py-3 flex justify-between">
+      <dt class="text-sm text-gray-500">Cédula</dt>
+      <dd class="text-sm font-medium"><%= @client.rif %></dd>
+    </div>
+    <div class="py-3 flex justify-between">
+      <dt class="text-sm text-gray-500">Teléfono</dt>
+      <dd class="text-sm font-medium"><%= @client.phone %></dd>
+    </div>
+    <div class="py-3 flex justify-between">
+      <dt class="text-sm text-gray-500">Persona de contacto</dt>
+      <dd class="text-sm font-medium"><%= @client.contact_person %></dd>
+    </div>
+    <div class="py-3 flex justify-between">
+      <dt class="text-sm text-gray-500">Dirección</dt>
+      <dd class="text-sm font-medium"><%= @client.address %></dd>
+    </div>
+    <% if @client.notes.present? %>
+      <div class="py-3">
+        <dt class="text-sm text-gray-500 mb-1">Notas</dt>
+        <dd class="text-sm"><%= @client.notes %></dd>
+      </div>
+    <% end %>
+  </dl>
+
+  <div class="mt-6">
+    <%= link_to "← Volver a clientes", clients_path, class: "text-sm text-blue-600 hover:underline" %>
+  </div>
+</div>

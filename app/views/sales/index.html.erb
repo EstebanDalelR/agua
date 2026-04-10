@@ -1,0 +1,47 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold">Ventas</h1>
+  <%= link_to "Nueva venta", new_sale_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm" %>
+</div>
+
+<div class="overflow-x-auto bg-white rounded-lg shadow">
+  <table class="w-full text-sm text-left">
+    <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
+      <tr>
+        <th class="px-4 py-3">#</th>
+        <th class="px-4 py-3">Fecha</th>
+        <th class="px-4 py-3">Cliente</th>
+        <th class="px-4 py-3">Empleado</th>
+        <th class="px-4 py-3">Productos</th>
+        <th class="px-4 py-3 text-right">Total</th>
+        <th class="px-4 py-3">Estado</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      <% @sales.each do |sale| %>
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3 font-medium"><%= sale.id %></td>
+          <td class="px-4 py-3"><%= sale.date.strftime("%d/%m/%Y") %></td>
+          <td class="px-4 py-3"><%= sale.client.name %></td>
+          <td class="px-4 py-3"><%= sale.employee.name %></td>
+          <td class="px-4 py-3"><%= sale.sale_items.size %> items</td>
+          <td class="px-4 py-3 text-right font-medium"><%= number_to_currency(sale.total, unit: "$ ") %></td>
+          <td class="px-4 py-3">
+            <span class="px-2 py-1 rounded-full text-xs font-medium
+              <%= case sale.status
+                  when 'pagada' then 'bg-green-100 text-green-800'
+                  when 'pendiente' then 'bg-yellow-100 text-yellow-800'
+                  when 'cancelada' then 'bg-red-100 text-red-800'
+                  else 'bg-gray-100 text-gray-800'
+                  end %>">
+              <%= sale.status&.capitalize %>
+            </span>
+          </td>
+          <td class="px-4 py-3 text-right">
+            <%= link_to "Ver", sale, class: "text-blue-600 hover:underline" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

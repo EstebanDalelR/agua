@@ -1,0 +1,82 @@
+<div class="max-w-2xl">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Venta #<%= @sale.id %></h1>
+    <div class="space-x-2">
+      <%= link_to "Editar", edit_sale_path(@sale), class: "px-3 py-1.5 bg-gray-200 rounded-lg hover:bg-gray-300 text-sm" %>
+      <%= button_to "Eliminar", @sale, method: :delete, data: { turbo_confirm: "¿Estás seguro?" }, class: "px-3 py-1.5 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm" %>
+    </div>
+  </div>
+
+  <dl class="divide-y divide-gray-200 mb-8">
+    <div class="py-3 flex justify-between">
+      <dt class="text-sm text-gray-500">Fecha</dt>
+      <dd class="text-sm font-medium"><%= @sale.date.strftime("%d/%m/%Y") %></dd>
+    </div>
+    <div class="py-3 flex justify-between">
+      <dt class="text-sm text-gray-500">Cliente</dt>
+      <dd class="text-sm font-medium"><%= link_to @sale.client.name, @sale.client, class: "text-blue-600 hover:underline" %></dd>
+    </div>
+    <div class="py-3 flex justify-between">
+      <dt class="text-sm text-gray-500">Empleado</dt>
+      <dd class="text-sm font-medium"><%= @sale.employee.name %></dd>
+    </div>
+    <div class="py-3 flex justify-between">
+      <dt class="text-sm text-gray-500">Vehículo</dt>
+      <dd class="text-sm font-medium"><%= @sale.vehicle.plate %></dd>
+    </div>
+    <div class="py-3 flex justify-between">
+      <dt class="text-sm text-gray-500">Estado</dt>
+      <dd>
+        <span class="px-2 py-1 rounded-full text-xs font-medium
+          <%= case @sale.status
+              when 'pagada' then 'bg-green-100 text-green-800'
+              when 'pendiente' then 'bg-yellow-100 text-yellow-800'
+              when 'cancelada' then 'bg-red-100 text-red-800'
+              else 'bg-gray-100 text-gray-800'
+              end %>">
+          <%= @sale.status&.capitalize %>
+        </span>
+      </dd>
+    </div>
+    <% if @sale.notes.present? %>
+      <div class="py-3">
+        <dt class="text-sm text-gray-500 mb-1">Notas</dt>
+        <dd class="text-sm"><%= @sale.notes %></dd>
+      </div>
+    <% end %>
+  </dl>
+
+  <h2 class="text-lg font-bold mb-3">Productos</h2>
+  <div class="bg-white rounded-lg shadow overflow-hidden mb-4">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
+        <tr>
+          <th class="px-4 py-3 text-left">Producto</th>
+          <th class="px-4 py-3 text-right">Cantidad</th>
+          <th class="px-4 py-3 text-right">Precio unit.</th>
+          <th class="px-4 py-3 text-right">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <% @sale.sale_items.includes(:product).each do |item| %>
+          <tr>
+            <td class="px-4 py-3"><%= item.product.name %></td>
+            <td class="px-4 py-3 text-right"><%= item.quantity %></td>
+            <td class="px-4 py-3 text-right"><%= number_to_currency(item.unit_price, unit: "$ ") %></td>
+            <td class="px-4 py-3 text-right font-medium"><%= number_to_currency(item.subtotal, unit: "$ ") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot class="bg-gray-50">
+        <tr>
+          <td colspan="3" class="px-4 py-3 text-right font-bold">Total</td>
+          <td class="px-4 py-3 text-right font-bold"><%= number_to_currency(@sale.total, unit: "$ ") %></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="mt-6">
+    <%= link_to "← Volver a ventas", sales_path, class: "text-sm text-blue-600 hover:underline" %>
+  </div>
+</div>

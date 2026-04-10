@@ -1,0 +1,42 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold">Vehículos</h1>
+  <%= link_to "Agregar vehículo", new_vehicle_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm" %>
+</div>
+
+<div class="overflow-x-auto bg-white rounded-lg shadow">
+  <table class="w-full text-sm text-left">
+    <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
+      <tr>
+        <th class="px-4 py-3">Placa</th>
+        <th class="px-4 py-3">Vehículo</th>
+        <th class="px-4 py-3">Año</th>
+        <th class="px-4 py-3">Color</th>
+        <th class="px-4 py-3">Estado</th>
+        <th class="px-4 py-3">Conductor</th>
+        <th class="px-4 py-3">Ubicación</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      <% @vehicles.each do |vehicle| %>
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3 font-medium"><%= vehicle.plate %></td>
+          <td class="px-4 py-3"><%= vehicle.make %> <%= vehicle.model %></td>
+          <td class="px-4 py-3"><%= vehicle.year %></td>
+          <td class="px-4 py-3"><%= vehicle.color %></td>
+          <td class="px-4 py-3">
+            <span class="px-2 py-1 rounded-full text-xs font-medium
+              <%= vehicle.status == 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' %>">
+              <%= vehicle.status&.capitalize %>
+            </span>
+          </td>
+          <td class="px-4 py-3"><%= vehicle.user.email %></td>
+          <td class="px-4 py-3"><%= vehicle.current_location %></td>
+          <td class="px-4 py-3 text-right">
+            <%= link_to "Ver", vehicle, class: "text-blue-600 hover:underline" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

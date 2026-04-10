@@ -1,0 +1,82 @@
+<%= form_with(model: sale, class: "space-y-6 max-w-2xl") do |f| %>
+  <% if sale.errors.any? %>
+    <div class="bg-red-50 text-red-600 p-4 rounded-lg text-sm">
+      <% sale.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :client_id, "Cliente", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.collection_select :client_id, Client.order(:name), :id, :name, { prompt: "Seleccionar cliente" }, class: "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+    <div>
+      <%= f.label :date, "Fecha", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.date_field :date, class: "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :employee_id, "Empleado", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.collection_select :employee_id, Employee.order(:name), :id, :name, { prompt: "Seleccionar empleado" }, class: "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+    <div>
+      <%= f.label :vehicle_id, "Vehículo", class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.collection_select :vehicle_id, Vehicle.order(:plate), :id, :plate, { prompt: "Seleccionar vehículo" }, class: "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :status, "Estado", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.select :status, [["Pendiente", "pendiente"], ["Pagada", "pagada"], ["Cancelada", "cancelada"]], {}, class: "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 max-w-xs" %>
+  </div>
+
+  <div>
+    <h3 class="text-sm font-medium text-gray-700 mb-3">Productos</h3>
+    <div id="sale-items" class="space-y-3">
+      <%= f.fields_for :sale_items do |item_f| %>
+        <%= render "sale_item_fields", f: item_f %>
+      <% end %>
+    </div>
+    <template id="sale-item-template">
+      <%= f.fields_for :sale_items, SaleItem.new, child_index: "NEW_RECORD" do |item_f| %>
+        <%= render "sale_item_fields", f: item_f %>
+      <% end %>
+    </template>
+    <button type="button" onclick="addSaleItem()" class="mt-3 px-3 py-1.5 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 text-sm">
+      + Agregar producto
+    </button>
+  </div>
+
+  <div>
+    <%= f.label :notes, "Notas", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.text_area :notes, rows: 2, class: "w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+  </div>
+
+  <div>
+    <%= f.submit class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm cursor-pointer" %>
+  </div>
+<% end %>
+
+<script>
+  function addSaleItem() {
+    const template = document.getElementById("sale-item-template").innerHTML;
+    const uniqueId = new Date().getTime();
+    const newItem = template.replace(/NEW_RECORD/g, uniqueId);
+    document.getElementById("sale-items").insertAdjacentHTML("beforeend", newItem);
+  }
+
+  function removeSaleItem(button) {
+    const wrapper = button.closest(".sale-item");
+    const destroyInput = wrapper.querySelector("input[name*='_destroy']");
+    if (destroyInput) {
+      destroyInput.value = "1";
+      wrapper.style.display = "none";
+    } else {
+      wrapper.remove();
+    }
+  }
+</script>

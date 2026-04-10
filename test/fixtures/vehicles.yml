@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  plate: MyString
+  make: MyString
+  model: MyString
+  year: 1
+  color: MyString
+  status: MyString
+  current_location: MyString
+  notes: MyText
+  user: one
+
+two:
+  plate: MyString
+  make: MyString
+  model: MyString
+  year: 1
+  color: MyString
+  status: MyString
+  current_location: MyString
+  notes: MyText
+  user: two

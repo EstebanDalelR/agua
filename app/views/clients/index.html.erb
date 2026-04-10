@@ -1,0 +1,33 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold">Clientes</h1>
+  <%= link_to "Agregar cliente", new_client_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm" %>
+</div>
+
+<div class="overflow-x-auto bg-white rounded-lg shadow">
+  <table class="w-full text-sm text-left">
+    <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
+      <tr>
+        <th class="px-4 py-3">Nombre</th>
+        <th class="px-4 py-3">Cédula</th>
+        <th class="px-4 py-3">Teléfono</th>
+        <th class="px-4 py-3">Contacto</th>
+        <th class="px-4 py-3">Dirección</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      <% @clients.each do |client| %>
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3 font-medium"><%= client.name %></td>
+          <td class="px-4 py-3"><%= client.rif %></td>
+          <td class="px-4 py-3"><%= client.phone %></td>
+          <td class="px-4 py-3"><%= client.contact_person %></td>
+          <td class="px-4 py-3 truncate max-w-xs"><%= client.address %></td>
+          <td class="px-4 py-3 text-right">
+            <%= link_to "Ver", client, class: "text-blue-600 hover:underline" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

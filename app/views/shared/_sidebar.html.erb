@@ -1,0 +1,18 @@
+<nav class="flex flex-col justify-between w-64 min-h-screen bg-gray-900 text-white p-4">
+  <div>
+    <h2 class="text-lg font-bold mb-6 px-2">Agua</h2>
+    <ul class="space-y-1">
+      <%= sidebar_link "Inicio", dash_path %>
+      <%= sidebar_link "Empleados", employees_path %>
+      <%= sidebar_link "Vehículos", vehicles_path %>
+      <%= sidebar_link "Inventario", products_path %>
+      <%= sidebar_link "Ventas", sales_path %>
+      <%= sidebar_link "Clientes", clients_path %>
+    </ul>
+  </div>
+
+  <div class="space-y-1">
+    <%= sidebar_link "Configuración", "#" %>
+    <%= button_to "Cerrar sesión", destroy_user_session_path, method: :delete, class: "w-full text-left px-3 py-2 rounded-md text-sm text-gray-300 hover:bg-gray-800 hover:text-white" %>
+  </div>
+</nav>
